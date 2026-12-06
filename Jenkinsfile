@@ -36,7 +36,8 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                sh 'kubectl set image deployment/website website=$IMAGE_NAME:$IMAGE_TAG'
+                // The '*' ensures we update the container regardless of its exact name in K8s
+                sh 'kubectl set image deployment/website *=$IMAGE_NAME:$IMAGE_TAG'
             }
         }
     }
